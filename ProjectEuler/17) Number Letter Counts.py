@@ -21,35 +21,29 @@ def num_to_length(num):
     Split num into an array (935 -> [9,3,5])
     Iterate right to left
     """
-    add_and = False
-    digits = list(str(num))
-    digits.reverse()
-    sum = 0
-    if len(digits)==1: ## single digit
-        print("single")
-        return DIGITS_AND_TEENS[int(digits[0])]
-    if int(digits[1]) == 1: ## teens
-        print("teens")
-        sum += DIGITS_AND_TEENS[int(digits[0])+10]
-    else: ## non-single digit, and not teens
-        print("other")
-        sum += DIGITS_AND_TEENS[int(digits[0])]
+    if num > 1000:
+        raise "This only supports numbers up to 1000"
+    if num == 1000:
+        return 11
 
-    ## add in tens place
-    if int(digits[1]) > 1:
-        sum += TENS[int(digits[1])]
+    total = 0
+    ones = num % 10
+    tens = (num // 10) % 10
+    hundreds = (num // 100) % 10
 
-    if len(digits)>2:
-        if sum:
-            add_and = True
-        if int(digits[2]):
-            sum += DIGITS_AND_TEENS[int(digits[2])] + HUNDRED
-        if add_and:
-            sum += AND
-    if len(digits)>3:
-        sum += DIGITS_AND_TEENS[int(digits[3])] + THOUSAND
+    if tens == 1:
+        total += DIGITS_AND_TEENS[tens*10 + ones]
+    else:
+        total += DIGITS_AND_TEENS[ones]
 
-    return sum
+    total += TENS[tens]
+
+    if hundreds:
+        if total:
+            total += AND
+        total += DIGITS_AND_TEENS[hundreds] + HUNDRED
+    return total
+
 
 def solver(lim):
     sum = 0
