@@ -21,8 +21,8 @@ def num_to_length(num):
     Split num into an array (935 -> [9,3,5])
     Iterate right to left
     """
-    if num > 1000:
-        raise "This only supports numbers up to 1000"
+    if not 1 <= num <= 1000:
+        raise ValueError("This only supports numbers up between 1 and 1000")
     if num == 1000:
         return 11
 
@@ -34,9 +34,7 @@ def num_to_length(num):
     if tens == 1:
         total += DIGITS_AND_TEENS[tens*10 + ones]
     else:
-        total += DIGITS_AND_TEENS[ones]
-
-    total += TENS[tens]
+        total += DIGITS_AND_TEENS[ones] + TENS[tens]
 
     if hundreds:
         if total:
